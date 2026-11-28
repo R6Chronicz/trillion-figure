@@ -243,3 +243,7 @@ model-viewer.is-held { cursor: grabbing; }
 .drop__change { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); background: rgba(10,16,30,.75); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
 
 .maker__notice a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.maker__steps { margin: 10px 0 4px; padding-left: 20px; display: grid; gap: 6px; color: #c4cee2; line-height: 1.5; }
+.maker__steps a { color: #6fa8ff; font-weight: 600; }
+.maker__steps code { background: #0f182b; padding: 1px 5px; border-radius: 4px; color: #fff; }
+.maker__adv[open] summary { color: #fff; font-weight: 600; }

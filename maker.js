@@ -80,7 +80,9 @@
 
   function friendly(err) {
     const m = String(err?.message || err || "");
-    if (/quota|exceeded/i.test(m)) return "Today's free AI limit is used up on this connection. Add a free Hugging Face token below, or try again tomorrow.";
+    if (/quota|exceeded/i.test(m)) return tokenEl.value.trim()
+      ? "Your Hugging Face token's free daily limit is used up too. Try again tomorrow."
+      : "The free AI limit for your internet connection is used up for today. Follow the 3 steps below to add a free Hugging Face token (takes about 2 minutes), then press Make my figure again.";
     if (/No GPU|queue|too busy|timed? ?out/i.test(m)) return "The free AI is busy right now. Wait a minute and try again.";
     if (/token|unauthor|401|403/i.test(m)) return "That Hugging Face token was refused. Check it, or clear it to use the free limit.";
     return "Something went wrong making your figure. Try again, or try a different photo.";
@@ -119,7 +121,15 @@
         }
       }
     } catch (e) { lastErr = e; }
-    if (lastErr) say(friendly(lastErr), "err");
+    if (lastErr) {
+      say(friendly(lastErr), "err");
+      // Out of free quota: open the token steps right away so the fix is one paste.
+      if (/quota|exceeded/i.test(String(lastErr?.message || lastErr))) {
+        const box = $("tokenBox"); box.open = true;
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => tokenEl.focus({ preventScroll: true }), 400);
+      }
+    }
     busy.hidden = true; working = false; makeBtn.disabled = false;
   });
 })();

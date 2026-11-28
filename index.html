@@ -178,9 +178,14 @@
           <button class="btn btn--blue maker__go" id="makeBtn" type="button" disabled>Make my figure</button>
           <a class="btn btn--dark" id="saveBtn" download="trillion-figure.webp" hidden>Save image</a>
         </div>
-        <details class="maker__adv">
+        <details class="maker__adv" id="tokenBox">
           <summary>Daily limit reached? Use your own free Hugging Face token</summary>
-          <label for="hfToken">Hugging Face token (stays in this browser)</label>
+          <ol class="maker__steps">
+            <li>Make a free account at <a href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co/join</a>.</li>
+            <li>Open <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener">Access Tokens → New token</a>, choose <b>Read</b>, and create it.</li>
+            <li>Copy the token (starts with <code>hf_</code>), paste it below, then press <b>Make my figure</b>.</li>
+          </ol>
+          <label for="hfToken">Hugging Face token (saved only in this browser)</label>
           <input id="hfToken" type="password" placeholder="hf_…" autocomplete="off" spellcheck="false" />
         </details>
         <p class="maker__status" id="makerStatus" role="status" aria-live="polite"></p>
