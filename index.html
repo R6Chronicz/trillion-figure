@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRILLION The Point</title>
+  <meta name="description" content="TRILLION Series 1: The Point. A 3D digital collectible figure you can spin, inspect and place in AR." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="wrap topbar__row">
+      <a class="brand" href="#" aria-label="TRILLION home"><span class="brand__mark">T</span>TRILLION</a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#">Home</a>
+        <a href="#" class="is-active">Collectibles</a>
+        <a href="#">Drops</a>
+        <a href="#">Market</a>
+        <a href="#">Gallery</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="pill pill--ghost" type="button">Get the app</button>
+        <button class="btn btn--dark" type="button">Sign Up</button>
+        <button class="btn btn--blue" type="button">Login</button>
+      </div>
+    </div>
+  </header>
+  <div class="subbar">
+    <div class="wrap subbar__row">
+      <nav aria-label="Sections">
+        <a href="#">Latest Drops</a><a href="#">Collectibles</a><a href="#make" class="subbar__hot">✦ Make Your Figure</a><a href="#">Series</a><a href="#">Artists</a>
+      </nav>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search" aria-label="Search" /></label>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="#">Home</a> / <a href="#">Collectibles</a> / <span>The Point</span></p>
+
+    <section class="product">
+      <!-- ===== Viewer ===== -->
+      <div class="stage">
+        <div class="stage__tabs" role="tablist" aria-label="Viewer mode">
+          <button role="tab" class="tab is-active" data-mode="3d" aria-selected="true">3D</button>
+          <button role="tab" class="tab" data-mode="spin" aria-selected="false">Turntable</button>
+          <button role="tab" class="tab" data-mode="views" aria-selected="false">Views</button>
+        </div>
+
+        <div class="stage__panel is-active" data-panel="3d">
+          <model-viewer id="mv" src="assets/figure.glb" alt="TRILLION The Point 3D figure"
+            camera-controls touch-action="pan-y"
+            interaction-prompt="none" shadow-intensity="1" shadow-softness="0.9" exposure="1.05"
+            environment-image="neutral" tone-mapping="neutral"
+            camera-orbit="0deg 82deg 0.82m" camera-target="0m 0.14m 0m" min-camera-orbit="auto 0deg 0.35m" max-camera-orbit="auto 180deg 2.2m"
+            interpolation-decay="120" ar ar-modes="webxr scene-viewer quick-look">
+            <div class="mv-loading" slot="poster"><img src="assets/views/threequarter.webp" alt="" /></div>
+            <button slot="ar-button" class="ar-btn" type="button">View in your space</button>
+          </model-viewer>
+          <div class="hint">Drag to turn · press and hold to pause · scroll to zoom</div>
+        </div>
+
+        <div class="stage__panel" data-panel="spin">
+          <video id="spin" src="assets/turntable.mp4" poster="assets/turntable-poster.jpg" muted loop playsinline preload="metadata"></video>
+        </div>
+
+        <div class="stage__panel" data-panel="views">
+          <img id="still" src="assets/views/front.webp" alt="Front view" />
+          <button class="arrow arrow--l" type="button" aria-label="Previous view">&#8249;</button>
+          <button class="arrow arrow--r" type="button" aria-label="Next view">&#8250;</button>
+        </div>
+
+        <div class="viewbar" role="group" aria-label="Camera angle">
+          <button data-view="front" class="is-active">Front</button>
+          <button data-view="right">Side R</button>
+          <button data-view="back">Back</button>
+          <button data-view="left">Side L</button>
+          <button data-view="top">Top</button>
+          <button data-view="threequarter">¾</button>
+          <span class="viewbar__sep"></span>
+          <button id="toggleSpin" class="is-on" aria-pressed="true" title="Camera orbits the figure">⟳ Spinning</button>
+        </div>
+      </div>
+
+      <!-- ===== Details ===== -->
+      <aside class="details">
+        <div class="details__top">
+          <div class="social">
+            <button class="chip" type="button">💬 <b>42</b> Comments</button>
+            <button class="chip" type="button" id="likeBtn">♡ <b id="likes">318</b> Likes</button>
+          </div>
+        </div>
+        <p class="eyebrow">TRILLION STUDIOS</p>
+        <div class="titlerow">
+          <h1>The Point</h1>
+          <div class="price"><span class="gem" aria-hidden="true"></span>25<small>Price</small></div>
+        </div>
+        <button class="cta" type="button" disabled>Dropping soon</button>
+        <div class="minirow"><a href="#">ⓘ What is a Blind Box?</a><a href="#" id="notify">⟳ Notify Me</a></div>
+
+        <h2>Collection Info</h2>
+        <div class="stats">
+          <div class="stat"><span class="stat__ico">◷</span><small>DROPS IN</small><b id="countdown">—</b></div>
+          <div class="stat"><span class="stat__ico">#</span><small>TOTAL EDITIONS</small><b>5,000</b></div>
+          <div class="stat"><span class="stat__ico">★</span><small>RARITY</small><b class="rare">Secret Rare</b></div>
+        </div>
+
+        <p class="desc">Series 1 of the TRILLION collection: <b>The Point</b>. He's mid-move in a satin varsity
+        jacket, gold frames and one finger up. A collectible 30&nbsp;cm vinyl-style figure on a gold-ringed
+        display base. Spin him in 3D, check every angle, and place him in your room with AR.</p>
+
+        <h2>Every angle</h2>
+        <div class="thumbs" id="thumbs">
+          <button data-view="front"><img src="assets/views/front.webp" alt="Front" /><span>Front</span></button>
+          <button data-view="right"><img src="assets/views/right.webp" alt="Right side" /><span>Side R</span></button>
+          <button data-view="back"><img src="assets/views/back.webp" alt="Back" /><span>Back</span></button>
+          <button data-view="left"><img src="assets/views/left.webp" alt="Left side" /><span>Side L</span></button>
+          <button data-view="top"><img src="assets/views/top.webp" alt="Top" /><span>Top</span></button>
+        </div>
+
+        <h2>Editions &amp; Rarities</h2>
+        <table class="rarity">
+          <tr><td><i class="dot dot--c"></i>Common</td><td>3,500</td><td>Standard</td></tr>
+          <tr><td><i class="dot dot--u"></i>Uncommon</td><td>1,000</td><td>Black &amp; White</td></tr>
+          <tr><td><i class="dot dot--r"></i>Ultra Rare</td><td>450</td><td>Gold Base</td></tr>
+          <tr><td><i class="dot dot--s"></i>Secret Rare</td><td>50</td><td>Chrome Jacket</td></tr>
+        </table>
+      </aside>
+    </section>
+
+    <!-- ===== Make your figure (photo -> 3D caricature) ===== -->
+    <section class="maker" id="make" aria-labelledby="makeTitle">
+      <div class="maker__intro">
+        <p class="eyebrow">TRILLION STUDIO FILTER</p>
+        <h2 id="makeTitle">Make your own figure</h2>
+        <p class="maker__lede">Upload a clear photo of a face. The TRILLION filter turns it into a 3D collectible-style
+        portrait: big head, big glossy eyes, soft vinyl skin, studio light on a pale backdrop.</p>
+        <ul class="maker__tips">
+          <li>One person, face the camera, good light.</li>
+          <li>You get the big head, big glossy eyes and soft vinyl skin.</li>
+          <li>Takes about 30–60 seconds. Free, with a daily limit per visitor.</li>
+        </ul>
+      </div>
+
+      <div class="maker__panel">
+        <div class="maker__notice" id="makerNotice" hidden></div>
+        <div class="maker__pair">
+          <figure class="maker__slot">
+            <input type="file" id="photoInput" class="sr-only" accept="image/*" tabindex="-1" aria-hidden="true" />
+            <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a photo from your files, or drop one here">
+              <img id="photoPreview" alt="Your photo" hidden />
+              <span class="drop__empty" id="dropEmpty"><span class="drop__icon" aria-hidden="true">＋</span><b>Click to choose a photo</b><br />or drag one here</span>
+              <span class="drop__change" id="dropChange" hidden>Click to change photo</span>
+            </div>
+            <figcaption>Your photo</figcaption>
+          </figure>
+          <span class="maker__arrow" aria-hidden="true">→</span>
+          <figure class="maker__slot">
+            <div class="result" id="resultBox">
+              <img id="resultImg" alt="Your 3D figure portrait" hidden />
+              <img class="result__sample" id="resultSample" src="assets/style-sample.webp" alt="Example of the TRILLION 3D style" />
+              <div class="result__busy" id="busy" hidden><span class="spinner"></span><span id="busyText">Sculpting…</span></div>
+            </div>
+            <figcaption id="resultCaption">The TRILLION look</figcaption>
+          </figure>
+        </div>
+
+        <div class="maker__controls">
+          <div class="seg" role="radiogroup" aria-label="Framing">
+            <label><input type="radio" name="framing" value="portrait" id="framePortrait" checked /><span>Portrait</span></label>
+            <label><input type="radio" name="framing" value="full" id="frameFull" /><span>Full figure</span></label>
+          </div>
+          <button class="btn btn--dark maker__choose" id="chooseBtn" type="button">📁 Choose photo</button>
+          <button class="btn btn--blue maker__go" id="makeBtn" type="button" disabled>Make my figure</button>
+          <a class="btn btn--dark" id="saveBtn" download="trillion-figure.webp" hidden>Save image</a>
+        </div>
+        <details class="maker__adv">
+          <summary>Daily limit reached? Use your own free Hugging Face token</summary>
+          <label for="hfToken">Hugging Face token (stays in this browser)</label>
+          <input id="hfToken" type="password" placeholder="hf_…" autocomplete="off" spellcheck="false" />
+        </details>
+        <p class="maker__status" id="makerStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ===== More ===== -->
+    <section class="more">
+      <div class="more__head"><h2>More from TRILLION</h2><a href="#">See All</a></div>
+      <div class="cards">
+        <article class="card"><div class="card__img g1"><img src="assets/views/threequarter.webp" alt="" /></div><div class="card__body"><b>The Point</b><span class="date">12 Dec 26</span><span class="left">5000 left</span><div class="card__foot"><span class="tag tag--s">Secret Rare</span><span class="p"><i class="gem"></i>25.00</span></div></div></article>
+        <article class="card"><div class="card__img g2"><img src="assets/views/back.webp" alt="" /></div><div class="card__body"><b>Back Turned</b><span class="date">12 Dec 26</span><span class="left">1000 left</span><div class="card__foot"><span class="tag tag--u">Uncommon</span><span class="p"><i class="gem"></i>25.00</span></div></div></article>
+        <article class="card"><div class="card__img g3"><img src="assets/views/right.webp" alt="" /></div><div class="card__body"><b>Side Step</b><span class="date">19 Dec 26</span><span class="left">450 left</span><div class="card__foot"><span class="tag tag--r">Ultra Rare</span><span class="p"><i class="gem"></i>25.00</span></div></div></article>
+        <article class="card"><div class="card__img g4"><img src="assets/views/top.webp" alt="" /></div><div class="card__body"><b>Bird's Eye</b><span class="date">19 Dec 26</span><span class="left">3500 left</span><div class="card__foot"><span class="tag tag--c">Common</span><span class="p"><i class="gem"></i>3.00</span></div></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <span class="brand brand--sm"><span class="brand__mark">T</span>TRILLION</span>
+      <span>© 2026 TRILLION Studios. Digital collectible demo.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="maker.js"></script>
+</body>
+</html>
